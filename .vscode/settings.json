@@ -1,0 +1,10 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\SHARETRIP\\.VIRTUALENVS\\STOREFRONT-RK8ORBSA\\Scripts\\python.exe",
+    "python-envs.pythonProjects": [
+        {
+            "path": "C:\\Users\\SHARETRIP\\.VIRTUALENVS\\STOREFRONT-RK8ORBSA\\Scripts\\python.exe",
+            "envManager": "ms-python.python:pipenv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
+}
