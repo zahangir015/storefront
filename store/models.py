@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.contenttypes.fields import GenericRelation
 
 # Create your models here.
 class Promotion(models.Model):
@@ -27,9 +28,19 @@ class Product(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     collection = models.ForeignKey(Collection, on_delete=models.PROTECT)
     promotions = models.ManyToManyField(Promotion, blank=True)
+    tags = GenericRelation('tags.TaggedItem', related_query_name='products')
+    likes = GenericRelation('likes.LikedItem', related_query_name='products')
 
     def __str__(self):
         return self.title
+
+    @property
+    def like_count(self):
+        return self.likes.count()
+
+    @property
+    def tag_labels(self):
+        return ', '.join(self.tags.values_list('tag__label', flat=True))
     
 class Customer(models.Model):
     MEMBERSHIP_BRONZE = 'B'
@@ -47,11 +58,21 @@ class Customer(models.Model):
     phone_number = models.CharField(max_length=20, blank=True, null=True)
     birth_date = models.DateField(blank=True, null=True)
     membership = models.CharField(max_length=1, choices=MEMBERSHIP_CHOICES, default=MEMBERSHIP_BRONZE)
+    tags = GenericRelation('tags.TaggedItem', related_query_name='customers')
+    likes = GenericRelation('likes.LikedItem', related_query_name='customers')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+
+    @property
+    def like_count(self):
+        return self.likes.count()
+
+    @property
+    def tag_labels(self):
+        return ', '.join(self.tags.values_list('tag__label', flat=True))
     
 class Address(models.Model):
     street = models.CharField(max_length=150)
