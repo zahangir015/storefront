@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "7efc88f9597e7128aad4a9fb03d334a7b0ef23f7ec3c47ee48dc98c3efceaf07"
+            "sha256": "fdabeff34b27b7d8caaf594a81d444303705e9bcb576e2bfabdfeccb491f71b5"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -41,6 +41,15 @@
             "index": "pypi",
             "markers": "python_version >= '3.10'",
             "version": "==7.0.0"
+        },
+        "faker": {
+            "hashes": [
+                "sha256:2a63fb51abab8790636d4030a094cf942404cbccc9c288d1cad70e2e3e9ecd58",
+                "sha256:e8d3f5c469100a553d246dce7937c291308068a5ec6c9c3a228d7878b50720be"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.10'",
+            "version": "==40.28.1"
         },
         "psycopg": {
             "hashes": [
